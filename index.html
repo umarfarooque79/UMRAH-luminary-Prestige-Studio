@@ -804,5 +804,17 @@
       window.open("https://wa.me/917903574449?text=" + encodeURIComponent(msg), "_blank");
     });
   </script>
+
+  <script>
+    /* Email links: Gmail compose on desktop (works even without a mail app), mailto on phones */
+    document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) return;
+        e.preventDefault();
+        var to = a.getAttribute("href").replace("mailto:", "");
+        window.open("https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(to) + "&su=" + encodeURIComponent("Inquiry - Umrah Luminary Prestige Studio"), "_blank", "noopener");
+      });
+    });
+  </script>
 </body>
 </html>
