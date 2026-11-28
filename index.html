@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UMRAH Luminary Prestige Studio</title>
+  <title>Umrah Luminary Prestige Studio</title>
   <style>
     :root {
       --primary: #0f172a;
@@ -477,6 +477,35 @@
       0%, 100% { box-shadow: 0 6px 20px -4px rgba(15,23,42,0.12); }
       30%, 60% { box-shadow: 0 0 0 4px rgba(245,158,11,0.95), 0 0 45px rgba(245,158,11,0.8); }
     }
+  
+    /* Capital hero title */
+    .hero h1 { text-transform: uppercase; letter-spacing: 1.5px; font-size: 2.9rem; }
+    @media (max-width: 800px) { .hero h1 { font-size: 1.75rem; letter-spacing: 1px; } }
+
+    /* Get in Touch form */
+    .gt-card {
+      background: #fff; max-width: 480px; margin: 0 auto 26px; text-align: left;
+      border-radius: 16px; border-top: 6px solid #FFC21A; padding: 26px 24px 20px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+    }
+    .gt-card label { display: block; font-weight: 700; font-size: 1rem; color: #0f172a; margin: 14px 0 8px; }
+    .gt-card label:first-child { margin-top: 0; }
+    .gt-card input, .gt-card textarea {
+      width: 100%; padding: 15px 16px; font-size: 1rem; color: #0f172a;
+      background: #f1f5f9; border: 2px solid #d6dde7; border-radius: 10px;
+    }
+    .gt-card textarea { min-height: 130px; resize: vertical; }
+    .gt-card input::placeholder, .gt-card textarea::placeholder { color: #78716c; font-weight: 500; }
+    .gt-card input:focus, .gt-card textarea:focus { outline: none; border-color: #FFC21A; background: #fff; }
+    .gt-card button {
+      width: 100%; margin-top: 16px; padding: 17px; border: none; border-radius: 10px;
+      background: #FFC21A; color: #0f172a; font-size: 1.15rem; font-weight: 700; cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .gt-card button:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(255,194,26,0.5); }
+    .gt-card .gt-note { color: #475569; font-size: 0.95rem; margin: 14px 0 0; }
+    .gt-err { color: #dc2626; font-size: 0.9rem; margin-top: 10px; min-height: 1em; }
+    .contact .or-mail { margin-bottom: 12px; }
   </style>
 </head>
 <body>
@@ -503,7 +532,7 @@
         <p>A parent hub powering educational notifications, inspiring biographies, and nationwide recruitment pathways across India.</p>
         <div class="hero-cta">
           <a href="#ventures" class="btn">Explore Our Platforms</a>
-          <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+          <a href="mailto:umrahluminaryprestigestudios@gmail.com" class="btn btn-ghost">Get in Touch</a>
         </div>
         <div class="chips">
           <a href="#card-manuu">MANUU Updates</a><a href="#card-bio">Biographies</a><a href="#card-recruit">Recruitment</a><a href="#card-yt">Podcast</a>
@@ -571,6 +600,18 @@
   <section class="contact" id="contact">
     <h2>Get in Touch</h2>
     <p>For inquiries, partnerships, or official correspondence, reach out directly:</p>
+    <div class="gt-card">
+      <label for="gtName">Name</label>
+      <input id="gtName" type="text" autocomplete="name" placeholder="Your name" />
+      <label for="gtMobile">Mobile number</label>
+      <input id="gtMobile" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="10-digit mobile number" />
+      <label for="gtQuery">Query</label>
+      <textarea id="gtQuery" placeholder="What do you need?"></textarea>
+      <div class="gt-err" id="gtErr"></div>
+      <button type="button" id="gtSend">Send query</button>
+      <p class="gt-note">We will call you back within 24 hours.</p>
+    </div>
+    <p class="or-mail">Or email us directly:</p>
     <a href="mailto:umrahluminaryprestigestudios@gmail.com" class="contact-email">
       umrahluminaryprestigestudios@gmail.com
     </a>
@@ -747,6 +788,20 @@
         setTimeout(function () { t.classList.remove("flash"); void t.offsetWidth; t.classList.add("flash"); }, 450);
         setTimeout(function () { t.classList.remove("flash"); }, 2500);
       });
+    });
+  </script>
+
+  <script>
+    document.getElementById("gtSend").addEventListener("click", function () {
+      var name = document.getElementById("gtName").value.trim();
+      var mobile = document.getElementById("gtMobile").value.replace(/\s+/g, "");
+      var query = document.getElementById("gtQuery").value.trim();
+      var err = document.getElementById("gtErr");
+      if (!name || !mobile || !query) { err.textContent = "Please fill in Name, Mobile number and Query."; return; }
+      if (!/^[0-9]{10}$/.test(mobile)) { err.textContent = "Please enter a valid 10-digit mobile number."; return; }
+      err.textContent = "";
+      var msg = "Inquiry - Umrah Luminary Prestige Studio\nName: " + name + "\nMobile: " + mobile + "\nQuery: " + query;
+      window.open("https://wa.me/917903574449?text=" + encodeURIComponent(msg), "_blank");
     });
   </script>
 </body>
